@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính khoản vay mua nhà</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool for home buyers, brand "Cùng Hải Tìm Nhà"
+   IDEA a bank's printed repayment slip: one big monthly figure, then the schedule
+   PICTURE stacked area of monthly payment over the loan (gốc vs lãi), promo step visible
+   COLOUR brand navy ground for the top band, white body, gold accent for interest
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro (made for Vietnamese diacritics)
+   LAYOUT laptop: inputs left 360px, result + chart right; phone: title, result, chart, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1a2e,#e8edf6);--mut:light-dark(#566179,#9aa6bd);--line:light-dark(#dfe4ee,#243049);--navy:#13294b;--navy2:light-dark(#13294b,#1b3561);--gold:#e0a82e;--blue:light-dark(#2f6fde,#6aa0ff);--panel:light-dark(#f4f6fa,#121b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--navy2);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{margin:0;color:#c9d4e8;max-width:60ch}
+.brand{font-weight:600;color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.f{margin-bottom:16px}
+.f label{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:15px;margin-bottom:6px}
+.f label b{white-space:nowrap;color:var(--blue);font-weight:600}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);height:46px;padding:0 12px}
+.in input{flex:1;border:0;background:transparent;color:var(--ink);font:500 16px "Be Vietnam Pro",sans-serif;outline:none;width:100%}
+.in span{color:var(--mut);font-size:14px;white-space:nowrap}
+.in:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+input[type=range]{width:100%;accent-color:var(--navy);height:28px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:var(--bg);color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:6px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;margin-bottom:14px}
+.big .k{font-size:15px;color:var(--mut);margin:0}
+.big .v{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.big .v small{font-size:20px;font-weight:600;color:var(--mut)}
+.after{font-size:15px;color:var(--mut)}
+.after b{color:var(--ink);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.stats div{background:var(--bg);padding:12px 14px}
+.stats p{margin:0;font-size:13px;color:var(--mut)}
+.stats strong{font-size:20px;white-space:nowrap}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Be Vietnam Pro",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;gap:18px;font-size:14px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.warn{border-left:4px solid var(--gold);background:var(--panel);padding:12px 14px;border-radius:0 10px 10px 0;font-size:15px;margin-top:16px}
+h2{font-size:24px;line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.scroll{overflow-x:auto;max-height:420px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.foot{font-size:14px;color:var(--mut)}
+.foot p{margin:4px 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--navy2);color:#fff;border-radius:14px;padding:18px 20px;margin-top:20px}
+.cta strong{font-size:18px}
+.cta a{font-weight:600}
+.ctab{display:flex;flex-wrap:wrap;gap:10px}
+.btn.gold{display:inline-flex;align-items:center;min-height:44px;background:var(--gold);color:#13294b;border-color:var(--gold);text-decoration:none;font-weight:600}
+.exp{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.btn.dark{min-height:44px;background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600;border-radius:10px}
+.msg{margin:0;font-size:14px;color:var(--mut);min-height:1.2em}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}}
+@media(prefers-reduced-motion:no-preference){.area{transition:d .3s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Mua nhà vay ngân hàng: mỗi tháng trả bao nhiêu?</h1>
+<p class="sub">Nhập giá nhà, tỷ lệ vay và lãi suất, kết quả cập nhật ngay. <span class="brand">Cùng Hải Tìm Nhà</span></p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<section class="panel" aria-label="Thông số khoản vay">
+<div class="presets" id="presets"></div>
+<div class="f"><label for="price">Giá nhà</label><div class="in"><input id="price" inputmode="decimal" value="3"><span>tỷ đồng</span></div></div>
+<div class="f"><label for="pct">Tỷ lệ vay <b id="pctV"></b></label><input type="range" id="pct" min="0" max="80" step="5" value="70"></div>
+<div class="f"><label for="years">Thời hạn vay <b id="yearsV"></b></label><input type="range" id="years" min="5" max="35" step="1" value="20"></div>
+<div class="two">
+<div class="f"><label for="r1">Lãi ưu đãi</label><div class="in"><input id="r1" inputmode="decimal" value="6.5"><span>%/năm</span></div></div>
+<div class="f"><label for="m1">Thời gian ưu đãi</label><div class="in"><input id="m1" inputmode="numeric" value="24"><span>tháng</span></div></div>
+</div>
+<div class="f"><label for="r2">Lãi sau ưu đãi (thả nổi)</label><div class="in"><input id="r2" inputmode="decimal" value="10.5"><span>%/năm</span></div></div>
+<div class="f"><label id="modeL">Cách trả nợ</label><div class="seg" role="group" aria-labelledby="modeL">
+<button type="button" id="mGoc" aria-pressed="true">Gốc đều, lãi giảm dần</button>
+<button type="button" id="mDeu" aria-pressed="false">Trả góp đều hằng tháng</button></div></div>
+<button type="button" class="btn" id="reset">Đặt lại mặc định</button>
+<div class="exp" id="exp">
+<button type="button" class="btn dark" id="tsv">Copy TSV lịch trả nợ</button>
+<p class="msg" id="msg" role="status"></p>
+</div>
+</section>
+
+<section class="res" aria-live="polite">
+<div class="big">
+<div><p class="k">Tháng đầu tiên phải trả</p><div class="v" id="first"></div></div>
+<div class="after" id="after"></div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Biểu đồ số tiền trả mỗi tháng theo thời gian"></svg></div>
+<div class="key"><span><i style="background:var(--navy2)"></i>Tiền gốc</span><span><i style="background:var(--gold)"></i>Tiền lãi</span></div>
+<div class="warn" id="warn"></div>
+</section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Lịch trả nợ theo năm</h2>
+<div class="scroll"><table><thead><tr><th>Năm</th><th>Trả mỗi tháng (TB)</th><th>Gốc trong năm</th><th>Lãi trong năm</th><th>Dư nợ cuối năm</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="cta"><div><strong>Cần tư vấn chọn nhà và phương án vay?</strong><br>Nhắn tin cho Hải qua fanpage <a href="https://www.facebook.com/cunghaitimnha/" style="color:var(--gold)">Cùng Hải Tìm Nhà</a>.</div><div class="ctab"><a class="btn gold" href="https://www.facebook.com/cunghaitimnha/">Nhắn tin fanpage</a><a class="btn gold" href="tel:0703017645">Gọi 0703.017.645</a></div></div>
+<div class="foot" style="margin-top:14px">
+<p>Kết quả chỉ để tham khảo. Lãi suất thực tế, phí trả nợ trước hạn và điều kiện vay tùy từng ngân hàng.</p>
+<p>Các con số mặc định là ví dụ minh họa.</p>
+</div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D={price:3,pct:70,years:20,r1:6.5,m1:24,r2:10.5,mode:'goc'};
+const P=[["Căn hộ 2 tỷ",{price:2,pct:70,years:20}],["Căn hộ 3,5 tỷ",{price:3.5,pct:60,years:25}],["Nhà phố 6 tỷ",{price:6,pct:50,years:20}],["Nhà phố 10 tỷ",{price:10,pct:50,years:25}]];
+let mode=D.mode;
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0};
+const tr=v=>(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' triệu';
+const ty=v=>v>=1e9?(v/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ':tr(v);
+$('presets').innerHTML=P.map((p,i)=>`<button type="button" class="btn" data-i="${i}">${p[0]}</button>`).join('');
+
+function schedule(L,n,r1,m1,r2){
+  const rows=[];let bal=L,pay=0;
+  for(let k=1;k<=n;k++){
+    const promo=k<=m1,r=(promo?r1:r2)/1200;
+    let g,l=bal*r;
+    if(mode==='goc'){g=L/n}
+    else{
+      if(k===1||k===m1+1){const left=n-k+1;pay=r>0?bal*r/(1-(1+r)**-left):bal/left}
+      g=pay-l;
+    }
+    g=Math.min(g,bal);bal-=g;rows.push({k,g,l,t:g+l,bal:Math.max(bal,0)});
+  }
+  return rows;
+}
+
+let rows=[];
+function calc(){
+  const price=num($('price').value)*1e9,pct=+$('pct').value,years=+$('years').value;
+  const r1=num($('r1').value),m1=Math.round(num($('m1').value)),r2=num($('r2').value);
+  $('pctV').textContent=pct+'%';$('yearsV').textContent=years+' năm';
+  const L=price*pct/100,n=years*12;
+  rows=L>0?schedule(L,n,r1,Math.min(m1,n),r2):[];
+  const first=rows[0]?.t||0,interest=rows.reduce((s,r)=>s+r.l,0);
+  const afterRow=rows[Math.min(m1,n)]||null;
+  const peak=rows.reduce((m,r)=>Math.max(m,r.t),0);
+  $('first').innerHTML=`${(first/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})} <small>triệu/tháng</small>`;
+  $('after').innerHTML=afterRow&&m1<n?`Sau ưu đãi (tháng ${m1+1}): <b>${tr(afterRow.t)}/tháng</b>`:'';
+  const st=[["Số tiền vay",ty(L)],["Vốn tự có cần chuẩn bị",ty(price-L)],["Tổng tiền lãi",ty(interest)],["Tổng phải trả ngân hàng",ty(L+interest)]];
+  $('stats').innerHTML=st.map(s=>`<div><p>${s[0]}</p><strong>${s[1]}</strong></div>`).join('');
+  $('warn').innerHTML=L>0?`Để trả nợ thoải mái, khoản trả hằng tháng nên dưới khoảng 50% thu nhập. Với mức cao nhất <b>${tr(peak)}</b>, thu nhập gia đình nên từ <b>${tr(peak*2)}/tháng</b> trở lên. Đừng quên dự phòng chi phí công chứng, thuế phí và nội thất.`:'Chọn tỷ lệ vay lớn hơn 0% để xem lịch trả nợ.';
+  let html='';
+  for(let y=0;y<years&&rows.length;y++){
+    const yr=rows.slice(y*12,y*12+12);if(!yr.length)break;
+    const g=yr.reduce((s,r)=>s+r.g,0),l=yr.reduce((s,r)=>s+r.l,0);
+    html+=`<tr><td>${y+1}</td><td>${tr((g+l)/yr.length)}</td><td>${tr(g)}</td><td>${tr(l)}</td><td>${ty(yr[yr.length-1].bal)}</td></tr>`;
+  }
+  $('tb').innerHTML=html;
+  draw();
+  try{localStorage.setItem('chtn-vay',JSON.stringify({price:$('price').value,pct,years,r1:$('r1').value,m1:$('m1').value,r2:$('r2').value,mode}))}catch(e){}
+}
+
+const s=$('chart');
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  if(!rows.length){s.innerHTML='';return}
+  const m={l:W<520?44:58,r:12,t:14,b:30},w=W-m.l-m.r,h=H-m.t-m.b;
+  const max=Math.max(...rows.map(r=>r.t))*1.08,n=rows.length;
+  const x=i=>m.l+i/(n-1||1)*w,y=v=>m.t+h-v/max*h;
+  let gP=`M${x(0)},${y(0)}`,tP='';
+  rows.forEach((r,i)=>{gP+=`L${x(i)},${y(r.g)}`});
+  gP+=`L${x(n-1)},${y(0)}Z`;
+  tP=`M${x(0)},${y(rows[0].g)}`;rows.forEach((r,i)=>{tP+=`L${x(i)},${y(r.t)}`});
+  for(let i=n-1;i>=0;i--)tP+=`L${x(i)},${y(rows[i].g)}`;tP+='Z';
+  const step=max>60e6?20e6:max>24e6?10e6:max>10e6?5e6:2e6;let grid='';
+  for(let v=0;v<max;v+=step){grid+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v/1e6}tr</text>`}
+  const yrs=n/12,every=W<520?(yrs>20?10:5):(yrs>20?5:yrs>10?2:1);let xt='';
+  for(let yv=0;yv<=yrs;yv+=every){if(yv<yrs&&x(yrs*12-1)-x(yv*12)<60)continue;xt+=`<text x="${x(Math.min(yv*12,n-1))}" y="${H-8}" text-anchor="${yv===0?'start':yv>=yrs?'end':'middle'}">${yv===0?'Năm 0':'Năm '+yv}</text>`}
+  s.innerHTML=grid+`<path class="area" d="${gP}" fill="var(--navy2)"/><path class="area" d="${tP}" fill="var(--gold)"/>`+xt;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function setMode(v){mode=v;$('mGoc').setAttribute('aria-pressed',v==='goc');$('mDeu').setAttribute('aria-pressed',v==='deu');calc()}
+function fill(o){for(const k of ['price','pct','years','r1','m1','r2'])if(o[k]!==undefined)$(k).value=o[k];if(o.mode)setMode(o.mode);else calc()}
+['price','pct','years','r1','m1','r2'].forEach(id=>$(id).addEventListener('input',calc));
+$('mGoc').addEventListener('click',()=>setMode('goc'));
+$('mDeu').addEventListener('click',()=>setMode('deu'));
+$('reset').addEventListener('click',()=>fill(D));
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fill(P[+b.dataset.i][1])});
+const msg=t=>{$('msg').textContent=t};
+function toTSV(){
+  const R=v=>Math.round(v).toLocaleString('en-US',{maximumFractionDigits:0});
+  const out=[["Tháng","Gốc (đồng)","Lãi (đồng)","Tổng trả (đồng)","Dư nợ còn lại (đồng)"],...rows.map(r=>[r.k,R(r.g),R(r.l),R(r.t),R(r.bal)])];
+  return out.map(r=>r.join('\t')).join('\n');
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
+}
+$('tsv').addEventListener('click',async()=>{
+  if(!rows.length){msg('Chưa có khoản vay để copy.');return}
+  msg(await copyText(toTSV())?`Đã copy ${rows.length} tháng dạng TSV, dán vào Excel hoặc Google Sheets.`:'Không copy được, trình duyệt chặn clipboard.');
+});
+let saved=null;try{saved=JSON.parse(localStorage.getItem('chtn-vay'))}catch(e){}
+fill(saved&&typeof saved==='object'?saved:D);
+}
+</script>
+</body>
+</html>
