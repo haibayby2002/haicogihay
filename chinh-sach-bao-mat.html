@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách bảo mật — Hải có gì hay?</title>
+  <meta name="description" content="Website Hải có gì hay thu thập những dữ liệu nào, dùng để làm gì, cookie quảng cáo hoạt động ra sao và anh em có những quyền gì." />
+  <link rel="canonical" href="https://haicogihay.com/chinh-sach-bao-mat.html" />
+  <link rel="icon" href="assets/store_image/logo_hai_co_gi_hay_removed_background.png" type="image/png" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f5f9fd;
+      --surface-accent: #eef4fb;
+      --border: #e7edf5;
+      --input-border: #cccccc;
+      --text: #14253a;
+      --text-body: #3c4a5b;
+      --muted: #5c6472;
+      --accent: #1b6f9d;
+      --accent-strong: #00a8ff;
+      --accent-strong-hover: #0086cc;
+      --btn-text: #ffffff;
+      --nav-pill-bg: rgba(255, 255, 255, .95);
+      --nav-pill-text: #111111;
+      --shadow: 0 10px 24px rgba(15, 23, 42, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f1a;
+        --surface: #121826;
+        --surface-soft: #182234;
+        --surface-accent: rgba(56, 189, 248, .12);
+        --border: #232d40;
+        --input-border: #2c3750;
+        --text: #e7ecf5;
+        --text-body: #c3ccdb;
+        --muted: #8b95a8;
+        --accent: #5ec2f0;
+        --accent-strong: #38bdf8;
+        --accent-strong-hover: #7dd3fc;
+        --btn-text: #072433;
+        --nav-pill-bg: #121826;
+        --nav-pill-text: #e7ecf5;
+        --shadow: 0 10px 28px rgba(0, 0, 0, .5);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0f1a;
+      --surface: #121826;
+      --surface-soft: #182234;
+      --surface-accent: rgba(56, 189, 248, .12);
+      --border: #232d40;
+      --input-border: #2c3750;
+      --text: #e7ecf5;
+      --text-body: #c3ccdb;
+      --muted: #8b95a8;
+      --accent: #5ec2f0;
+      --accent-strong: #38bdf8;
+      --accent-strong-hover: #7dd3fc;
+      --btn-text: #072433;
+      --nav-pill-bg: #121826;
+      --nav-pill-text: #e7ecf5;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .5);
+    }
+
+    body { background: var(--bg); color: var(--text-body); transition: background .2s ease, color .2s ease; }
+
+    .site-nav { border-bottom-color: var(--border); }
+    .site-nav a { background: var(--nav-pill-bg); color: var(--nav-pill-text); border-color: var(--border); }
+    .policy { max-width: 820px; }
+    .blog-post { background: var(--surface); border-color: var(--border); }
+    .blog-post h1, .blog-post h2 { color: var(--text); }
+    .blog-post p, .blog-post li { color: var(--text-body); text-align: left; }
+    .blog-post a { color: var(--accent); overflow-wrap: anywhere; }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html">Trang chủ</a>
+    <a href="blog/index.html">Blog</a>
+  </nav>
+
+  <main class="container policy">
+    <article class="blog-post">
+      <h1>Chính sách bảo mật</h1>
+      <p><em>Cập nhật lần cuối: 28/12/2026</em></p>
+      <p>Trang này giải thích website <strong>haicogihay.com</strong> xử lý dữ liệu của anh em như thế nào. Website do Hải (Hải có gì hay) quản lý. Anh em có thể đọc blog mà không cần tạo tài khoản hay cung cấp thông tin cá nhân.</p>
+
+      <h2>1. Dữ liệu anh em chủ động gửi</h2>
+      <ul>
+        <li><strong>Đăng ký nhận thông báo:</strong> thông tin anh em điền được thu thập qua Google Forms, dùng để gửi thông báo khi có bài viết hoặc sản phẩm mới.</li>
+        <li><strong>Form liên hệ ở trang <a href="brand/">dịch vụ thương hiệu</a>:</strong> họ tên, email, số điện thoại, nội dung và gói dịch vụ anh em chọn. Form được chuyển đến email của Hải qua dịch vụ Web3Forms, dùng để phản hồi yêu cầu.</li>
+        <li><strong>Liên hệ trực tiếp:</strong> khi anh em nhắn qua email, Zalo hoặc mạng xã hội, Hải nhận được nội dung và thông tin liên hệ anh em gửi, dùng để trao đổi hoặc xử lý đơn hàng.</li>
+      </ul>
+      <p>Hải không bán thông tin cá nhân anh em gửi qua các kênh trên.</p>
+
+      <h2>2. Dữ liệu lưu trên trình duyệt</h2>
+      <p>Website dùng bộ nhớ cục bộ (localStorage) để ghi nhớ giao diện sáng/tối, ngôn ngữ và các số liệu anh em nhập trong công cụ tính khoản vay. Những dữ liệu này nằm trên thiết bị của anh em và không được gửi về cho Hải. Anh em có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.</p>
+
+      <h2>3. Quảng cáo và cookie</h2>
+      <p>Website có thể hiển thị quảng cáo của Google AdSense. Khi đó:</p>
+      <ul>
+        <li>Các bên thứ ba, bao gồm Google, dùng cookie để phân phát quảng cáo dựa trên những lần anh em truy cập website này hoặc các website khác trước đó.</li>
+        <li>Cookie quảng cáo cho phép Google và các đối tác hiển thị quảng cáo dựa trên việc anh em truy cập website này và/hoặc các website khác trên Internet.</li>
+        <li>Các bên thứ ba có thể đặt và đọc cookie trên trình duyệt của anh em, hoặc dùng web beacon và địa chỉ IP để thu thập thông tin khi phân phát quảng cáo.</li>
+      </ul>
+      <p>Anh em có thể tắt quảng cáo được cá nhân hóa tại <a href="https://adssettings.google.com" target="_blank" rel="noreferrer noopener">Cài đặt quảng cáo của Google</a>, hoặc tắt cookie của một số nhà cung cấp khác tại <a href="https://www.aboutads.info" target="_blank" rel="noreferrer noopener">www.aboutads.info</a>. Anh em cũng có thể chặn hoặc xóa cookie trong trình duyệt. Khi tắt cá nhân hóa, anh em vẫn có thể thấy quảng cáo, nhưng quảng cáo sẽ ít liên quan đến sở thích của anh em hơn.</p>
+      <p>Xem thêm: <a href="https://policies.google.com/technologies/partner-sites?hl=vi" target="_blank" rel="noreferrer noopener">Cách Google sử dụng thông tin từ các trang web hoặc ứng dụng dùng dịch vụ của Google</a>.</p>
+
+      <h2>4. Dịch vụ bên thứ ba</h2>
+      <p>Để hiển thị phông chữ, biểu tượng, công thức toán và một số hình ảnh, website tải tệp từ các dịch vụ bên ngoài như Google Fonts, cdnjs và jsDelivr. Nhà cung cấp hạ tầng lưu trữ website và các dịch vụ này có thể nhận được dữ liệu kỹ thuật như địa chỉ IP, loại trình duyệt và thời điểm truy cập.</p>
+      <p>Google, Web3Forms và các dịch vụ khác xử lý dữ liệu theo chính sách riêng của họ, và có thể lưu trữ dữ liệu ở ngoài Việt Nam. Website cũng có liên kết đến các trang khác mà Hải không kiểm soát. Anh em nên đọc chính sách bảo mật của những trang đó.</p>
+
+      <h2>5. Thời gian lưu trữ</h2>
+      <p>Hải giữ thông tin anh em gửi trong thời gian cần thiết cho mục đích đã nêu ở mục 1, hoặc cho đến khi anh em yêu cầu xóa, trừ trường hợp pháp luật yêu cầu lưu giữ lâu hơn.</p>
+
+      <h2>6. Quyền của anh em</h2>
+      <p>Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, anh em có quyền được biết về việc xử lý dữ liệu của mình, đồng ý hoặc rút lại sự đồng ý, xem, chỉnh sửa, yêu cầu xóa, hạn chế hoặc phản đối việc xử lý dữ liệu. Để thực hiện các quyền này hoặc ngừng nhận thông báo, anh em gửi email cho Hải theo địa chỉ ở mục 8.</p>
+
+      <h2>7. Thay đổi chính sách</h2>
+      <p>Khi chính sách thay đổi, Hải sẽ cập nhật nội dung và ngày ở đầu trang này.</p>
+
+      <h2>8. Liên hệ</h2>
+      <p>Mọi câu hỏi về dữ liệu cá nhân, anh em gửi về: <a href="mailto:nguyenquyhai2002@gmail.com">nguyenquyhai2002@gmail.com</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

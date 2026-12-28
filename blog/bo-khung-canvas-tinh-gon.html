@@ -131,6 +131,13 @@
     .cta-button { background: var(--accent-strong); color: var(--btn-text); }
     .cta-button:hover { background: var(--accent-strong-hover); }
     .social-icon:hover { color: var(--accent-strong); }
+
+    /* ================= Ad slots (see assets/js/ads.js) ================= */
+    .ad-slot { display: none; }
+    .ad-slot.is-active { display: block; margin: 32px 0; min-width: 250px; text-align: center; }
+    .ad-slot.is-active:has(ins[data-ad-status="unfilled"]) { display: none; }
+    .ad-label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+    .ad-slot.is-preview { padding: 56px 12px; border: 2px dashed var(--accent); border-radius: 12px; background: var(--surface-soft); color: var(--accent); }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
@@ -254,6 +261,8 @@
       </article>
     </section>
 
+    <div class="ad-slot" data-ad="article-end"></div>
+
     <section class="share-cite">
       <div class="share-cite-block">
         <h2>Chia sẻ bài viết</h2>
@@ -311,6 +320,7 @@
         <p>Email: <a href="mailto:nguyenquyhai2002@gmail.com">nguyenquyhai2002@gmail.com</a></p>
         <p>Phone: <a href="tel:+84703017645">+84 703 017 645</a></p>
         <p>Zalo: <a href="https://zalo.me/0703017645" target="_blank" rel="noreferrer noopener">https://zalo.me/0703017645</a></p>
+        <p><a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
         <div class="footer-socials"></div>
       </div>
       <div class="footer-cta"></div>
@@ -323,6 +333,7 @@
   <div class="zalo-bubble">Anh em muốn góp ý hoặc trao đổi thêm về bài viết, liên hệ qua nguyenquyhai2002@gmail.com</div>
 
   <script src="../assets/js/share-cite.js"></script>
+  <script src="../assets/js/ads.js"></script>
   <script>
     const articleMeta = {"title": "Bộ khung Canvas tinh gọn", "excerpt": "Nếu anh em đã từng rơi vào cảm giác thấy nội dung toàn chữ là chữ, thấy bài viết hoặc báo cáo dài lê thê và anh em quyết định tắt hoặc gập chúng lại thì anh em không phải là người duy nhất. Thực tế, nếu anh em chọn tiếp tục đọc tiếp thì đôi...", "url": "https://haicogihay.com/blog/bo-khung-canvas-tinh-gon.html", "publisher": "Hải có gì hay", "published": "2026-09-17", "updated": "2026-09-22", "author": {"display": "Quý Hải Ng", "family": "Ng", "given": "Quý Hải"}, "category": ""};
     initShareCite(document.querySelector('.share-cite'), articleMeta);
@@ -397,6 +408,9 @@
     renderFooterCTA();
     renderZaloBuy();
     renderRelatedPosts();
+
+    placeArticleAds(document.querySelector('.blog-post'));
+    initAds();
 
     // ---------- Light / dark toggle ----------
     (function () {

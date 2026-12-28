@@ -131,6 +131,13 @@
     .cta-button { background: var(--accent-strong); color: var(--btn-text); }
     .cta-button:hover { background: var(--accent-strong-hover); }
     .social-icon:hover { color: var(--accent-strong); }
+
+    /* ================= Ad slots (see assets/js/ads.js) ================= */
+    .ad-slot { display: none; }
+    .ad-slot.is-active { display: block; margin: 32px 0; min-width: 250px; text-align: center; }
+    .ad-slot.is-active:has(ins[data-ad-status="unfilled"]) { display: none; }
+    .ad-label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+    .ad-slot.is-preview { padding: 56px 12px; border: 2px dashed var(--accent); border-radius: 12px; background: var(--surface-soft); color: var(--accent); }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
@@ -248,6 +255,8 @@
       </article>
     </section>
 
+    <div class="ad-slot" data-ad="article-end"></div>
+
     <section class="share-cite">
       <div class="share-cite-block">
         <h2>Chia sẻ bài viết</h2>
@@ -305,6 +314,7 @@
         <p>Email: <a href="mailto:nguyenquyhai2002@gmail.com">nguyenquyhai2002@gmail.com</a></p>
         <p>Phone: <a href="tel:+84703017645">+84 703 017 645</a></p>
         <p>Zalo: <a href="https://zalo.me/0703017645" target="_blank" rel="noreferrer noopener">https://zalo.me/0703017645</a></p>
+        <p><a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
         <div class="footer-socials"></div>
       </div>
       <div class="footer-cta"></div>
@@ -317,6 +327,7 @@
   <div class="zalo-bubble">Anh em muốn góp ý hoặc trao đổi thêm về bài viết, liên hệ qua nguyenquyhai2002@gmail.com</div>
 
   <script src="../assets/js/share-cite.js"></script>
+  <script src="../assets/js/ads.js"></script>
   <script>
     const articleMeta = {"title": "Tạm biệt Wordpress - Vì sao mình chuyển sang content engine thay vì hệ thống back-end CMS", "excerpt": "Từng nghiên cứu Wordpress 5 năm và thực chiến 2 năm, cũng xuất bản được kha khá blog. Bản thân Hải thấy Wordpress đem lại rất nhiều trải nghiệm thú vị nơi blogger chỉ cần quan tâm tới tuyến nội dung và quản trị thay vì đầu tư nhiều thời gia...", "url": "https://haicogihay.com/blog/tam-biet-wordpress---vi-sao-minh-chuyen-sang-content-engine-thay-vi-he-thong-back-end-cms.html", "publisher": "Hải có gì hay", "published": "2026-05-24", "updated": "2026-06-05", "author": {"display": "Quý Hải Ng", "family": "Ng", "given": "Quý Hải"}, "category": "Công nghệ"};
     initShareCite(document.querySelector('.share-cite'), articleMeta);
@@ -391,6 +402,9 @@
     renderFooterCTA();
     renderZaloBuy();
     renderRelatedPosts();
+
+    placeArticleAds(document.querySelector('.blog-post'));
+    initAds();
 
     // ---------- Light / dark toggle ----------
     (function () {
