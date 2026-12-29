@@ -1,13 +1,13 @@
 /* Google AdSense slots for the blog. This is the only file to edit when AdSense is ready.
  *
- * 1. After approval, set `client` to your publisher ID ("ca-pub-" + 16 digits).
- * 2. Create the ad units in AdSense and paste each data-ad-slot number below.
+ * 1. `client` is the publisher ID (the same one is in /ads.txt).
+ * 2. After approval, create the ad units in AdSense and paste each data-ad-slot number below.
  *
  * While `client` or a slot number is empty, visitors see nothing and nothing is
  * requested from Google. Add ?adpreview=1 to a page URL to see where ads will go.
  */
 const ADS_CONFIG = {
-  client: '',
+  client: 'ca-pub-7134326915840351',
   slots: {
     'article-top': '',     // "In-article" unit
     'article-middle': '',  // "In-article" unit
