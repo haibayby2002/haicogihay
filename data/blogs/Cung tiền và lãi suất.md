@@ -7,7 +7,7 @@ status: done
 
 # Cung tiền và lãi suất
 
-99,99% dân số trên thế giới này cần tiền và muốn có nhiều tiền. Chỉ 0,01% hỏi tiền nhiều để làm gì bởi vì họ đã có quá nhiều tiền. Và vì hầu hết mọi người đều có nhu cầu về tiền, tiền được tạo ra và phân phối như thế nào luôn là chủ để được quan tâm và bàn tán. 
+99,99% dân số trên thế giới này cần tiền và muốn có nhiều tiền. Chỉ 0,01% hỏi tiền nhiều để làm gì bởi vì họ đã có quá nhiều tiền. Và vì hầu hết mọi người đều có nhu cầu về tiền, tiền được tạo ra và phân phối như thế nào luôn là chủ đề được quan tâm và bàn tán. 
 
 ## 2 cách để có tiền
 
@@ -44,7 +44,7 @@ Thật ra, trong thời kỳ lãi suất cao, nếu bạn chi tiêu, bạn sẽ 
 
 Trong khi đó, một người bán sức lao động 25.000đ một giờ phải làm việc 80 tiếng mỗi tháng chỉ để đóng tiền nhà trọ 2 triệu. Một người làm công việc có chất xám hơn là gia sư phải dạy 12 tiếng mới đủ tiền đóng trọ 1 triệu 8 mỗi tháng. Chưa tính tiền vận hành và nhân viên, một người bán quần áo lời 50.000đ mỗi bộ phải bán 200 cái mới trả được tiền mặt bằng 10 triệu một tháng. Trong khi đó, một người có 5 tỷ gửi tiết kiệm với lãi suất trong thời kỳ lãi cao (giả sử 6%/năm và được rút đều mỗi tháng) - thì họ ngồi không cũng có 25 triệu một tháng trong thời kỳ này. Gấp hơn 4 lần người lao động phổ thông kiếm được khi đi làm 240 giờ mỗi tháng, nhiều hơn 200 giờ đi dạy gia sư và đủ cho người đó đi ăn sáng uống cà phê và thay đôi tất mới 316 lần mỗi tháng. 
 
-Nhiêu đó đủ để thấy rõ hàng hóa phổ thông ở giai đoạn này rẻ đến mức khó tin. Lý do một người cảm thấy hàng hóa giai đoạn này mắc là bởi vì họ đang tự bán sức lao động của mình với giá cực kỳ rẻ. Suy cho cùng, sức lao động cũng là loại hàng hóa và cũng phải chịu sự cạnh tranh với những nguồn cung lao động dồi dào khác ngoài kia. Và trong thời thời buổi lãi cao, gần như chẳng ai dám vay để tăng chi tiêu cho nhu cầu tuyển dụng lao động. Trong khi đó, tiền tiết kiệm rút ra hàng tháng đủ để làm ti tỉ việc.
+Nhiêu đó đủ để thấy rõ hàng hóa phổ thông ở giai đoạn này rẻ đến mức khó tin. Lý do một người cảm thấy hàng hóa giai đoạn này mắc là bởi vì họ đang tự bán sức lao động của mình với giá cực kỳ rẻ. Suy cho cùng, sức lao động cũng là loại hàng hóa và cũng phải chịu sự cạnh tranh với những nguồn cung lao động dồi dào khác ngoài kia. Và trong thời buổi lãi cao, gần như chẳng ai dám vay để tăng chi tiêu cho nhu cầu tuyển dụng lao động. Trong khi đó, tiền tiết kiệm rút ra hàng tháng đủ để làm ti tỉ việc.
 
 Vì vậy, số ít người có tài sản tiết kiệm lớn để rút ra mua hàng hóa siêu rẻ giai đoạn này mới là những người thắng lớn và ngày càng giàu hơn. Dù là họ dùng số tiền đó để mua lao động theo giờ, thuê freelance, mua quần áo sale sập sàn, mua lại thiết bị điện tử cho tới mua nhà ngộp. Thậm chí là mua luôn giải pháp tự động hóa của một sinh viên viết với giá vỏn vẹn 1 triệu đồng và dùng cho 10 năm - một con số chẳng thấm vào đâu so với tiền lãi rút ra nhưng cũng chả đủ để sinh viên đó đóng tiền nhà. 
 

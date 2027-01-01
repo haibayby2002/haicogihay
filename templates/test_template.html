@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{POST_TITLE}} — Hải có gì hay?</title>
+  <meta name="description" content="{{POST_OG_DESCRIPTION}}" />
+  <link rel="canonical" href="{{POST_URL}}" />
+  <meta property="og:title" content="{{POST_OG_TITLE}}" />
+  <meta property="og:description" content="{{POST_OG_DESCRIPTION}}" />
+  <meta property="og:url" content="{{POST_URL}}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="{{POST_OG_IMAGE}}" />
+  <meta property="article:published_time" content="{{POST_PUBLISHED_ISO}}" />
+  <meta property="article:modified_time" content="{{POST_UPDATED_ISO}}" />
+  <meta property="article:author" content="{{POST_OG_AUTHOR}}" />
+  <script type="application/ld+json">{{POST_JSON_LD}}</script>
+  <link rel="icon" href="../assets/store_image/logo_hai_co_gi_hay_removed_background.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* ================= Dark mode (layered on top of style.css) ================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f5f9fd;
+      --surface-accent: #eef4fb;
+      --border: #e7edf5;
+      --input-border: #cccccc;
+      --text: #14253a;
+      --text-body: #3c4a5b;
+      --muted: #5c6472;
+      --accent: #1b6f9d;
+      --accent-strong: #00a8ff;
+      --accent-strong-hover: #0086cc;
+      --btn-text: #ffffff;
+      --nav-pill-bg: rgba(255, 255, 255, .95);
+      --nav-pill-text: #111111;
+      --shadow: 0 10px 24px rgba(15, 23, 42, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f1a;
+        --surface: #121826;
+        --surface-soft: #182234;
+        --surface-accent: rgba(56, 189, 248, .12);
+        --border: #232d40;
+        --input-border: #2c3750;
+        --text: #e7ecf5;
+        --text-body: #c3ccdb;
+        --muted: #8b95a8;
+        --accent: #5ec2f0;
+        --accent-strong: #38bdf8;
+        --accent-strong-hover: #7dd3fc;
+        --btn-text: #072433;
+        --nav-pill-bg: #121826;
+        --nav-pill-text: #e7ecf5;
+        --shadow: 0 10px 28px rgba(0, 0, 0, .5);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0f1a;
+      --surface: #121826;
+      --surface-soft: #182234;
+      --surface-accent: rgba(56, 189, 248, .12);
+      --border: #232d40;
+      --input-border: #2c3750;
+      --text: #e7ecf5;
+      --text-body: #c3ccdb;
+      --muted: #8b95a8;
+      --accent: #5ec2f0;
+      --accent-strong: #38bdf8;
+      --accent-strong-hover: #7dd3fc;
+      --btn-text: #072433;
+      --nav-pill-bg: #121826;
+      --nav-pill-text: #e7ecf5;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .5);
+    }
+
+    body { background: var(--bg); color: var(--text-body); transition: background .2s ease, color .2s ease; }
+
+    .site-nav { border-bottom-color: var(--border); gap: 16px; }
+    .site-nav a { background: var(--nav-pill-bg); color: var(--nav-pill-text); border-color: var(--border); }
+    .site-nav a:hover { background: var(--surface-soft); }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+
+    .toc { background: var(--surface); border-color: var(--border); }
+    .toc h2 { color: var(--accent); }
+    .toc ul { color: var(--muted); }
+    .toc a { color: var(--text); }
+    .toc a:hover { color: var(--accent); }
+
+    .blog-post { background: var(--surface); border-color: var(--border); }
+    .blog-post h1, .blog-post h2, .blog-post h3 { color: var(--text); }
+    .blog-post p, .blog-post li { color: var(--text-body); }
+    .blog-post code { background: var(--surface-accent); color: var(--accent); }
+    .blog-post table { border-color: var(--border); }
+    .blog-post th, .blog-post td { border-bottom-color: var(--border); }
+    .blog-post th { background: var(--surface-soft); color: var(--accent); }
+    .blog-post blockquote { background: var(--surface-soft); border-left-color: var(--accent); color: var(--text-body); }
+    .blog-post .footnote { color: var(--muted); }
+    .blog-post .footnote a { color: var(--accent); }
+
+    .share-cite { background: var(--surface); border-color: var(--border); }
+    .share-cite-block h2 { color: var(--text); }
+    .share-btn { background: var(--surface-accent); color: var(--accent); }
+    .share-btn:hover { background: var(--accent); color: var(--btn-text); }
+    .share-feedback, .cite-feedback { color: var(--accent); }
+    .cite-tab { background: var(--surface-soft); border-color: var(--border); color: var(--muted); }
+    .cite-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .cite-tab.is-active { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+    .cite-output { background: var(--surface-soft); border-color: var(--border); color: var(--text); }
+    .copy-btn { background: var(--accent-strong); color: var(--btn-text); }
+    .copy-btn:hover { background: var(--accent-strong-hover); }
+
+    .related-section h2 { color: var(--text); }
+    .related-card { background: var(--surface); border-color: var(--border); }
+    .related-card span { color: var(--accent); }
+    .related-card strong { color: var(--text); }
+    .related-card p { color: var(--muted); }
+
+    .cta-button { background: var(--accent-strong); color: var(--btn-text); }
+    .cta-button:hover { background: var(--accent-strong-hover); }
+    .social-icon:hover { color: var(--accent-strong); }
+
+    /* ================= Ad slots (see assets/js/ads.js) ================= */
+    .ad-slot { display: none; }
+    .ad-slot.is-active { display: block; margin: 32px 0; min-width: 250px; text-align: center; }
+    .ad-slot.is-active:has(ins[data-ad-status="unfilled"]) { display: none; }
+    .ad-label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+    .ad-slot.is-preview { padding: 56px 12px; border: 2px dashed var(--accent); border-radius: 12px; background: var(--surface-soft); color: var(--accent); }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <nav class="site-nav">
+    <button class="burger-menu" id="burger-btn" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="../index.html#products">Sản phẩm</a></li>
+      <li><a href="./index.html#blogs">Blog</a></li>
+      <li><a href="index.html#faqs">Câu hỏi thường gặp</a></li>
+      <li><a href="index.html#footer">Liên hệ</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển giao diện sáng/tối">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </nav>
+
+  <main class="container blog-page">
+    <section class="blog-hero">
+      <span class="blog-hero-badge">Bài viết mới</span>
+      <h1>{{POST_TITLE}}</h1>
+      <p>{{POST_EXCERPT}}</p>
+      <div class="blog-meta">
+        <span><i class="fa-regular fa-calendar"></i> {{POST_DATE}}</span>
+        <span><i class="fa-regular fa-edit"></i> {{POST_UPDATED}}</span>
+        <span><i class="fa-regular fa-user"></i> {{POST_AUTHOR}}</span>
+        <span><i class="fa-solid fa-tag"></i> {{POST_CATEGORY}}</span>
+      </div>
+    </section>
+
+    <section class="blog-shell">
+      <aside class="blog-sidebar">
+        <div class="toc">
+          <h2>Mục lục</h2>
+          {{TOC_HTML}}
+        </div>
+      </aside>
+
+      <article class="blog-post">
+        {{POST_CONTENT}}
+      </article>
+    </section>
+
+    <div class="ad-slot" data-ad="article-end"></div>
+
+    <section class="share-cite">
+      <div class="share-cite-block">
+        <h2>Chia sẻ bài viết</h2>
+        <div class="share-buttons" role="group" aria-label="Chia sẻ bài viết">
+          <a class="share-btn" data-share="facebook" href="#" target="_blank" rel="noreferrer noopener" aria-label="Chia sẻ lên Facebook">Facebook</a>
+          <a class="share-btn" data-share="x" href="#" target="_blank" rel="noreferrer noopener" aria-label="Chia sẻ lên X">X</a>
+          <a class="share-btn" data-share="zalo" href="#" target="_blank" rel="noreferrer noopener" aria-label="Chia sẻ qua Zalo">Zalo</a>
+          <a class="share-btn" data-share="linkedin" href="#" target="_blank" rel="noreferrer noopener" aria-label="Chia sẻ lên LinkedIn">LinkedIn</a>
+          <button type="button" class="share-btn" data-share="copy" aria-label="Sao chép liên kết bài viết">Copy link</button>
+        </div>
+        <span class="share-feedback" data-role="share-feedback" aria-live="polite"></span>
+      </div>
+
+      <div class="share-cite-block">
+        <h2>Trích dẫn bài viết</h2>
+        <div class="cite-tabs" role="tablist" aria-label="Kiểu trích dẫn">
+          <button type="button" class="cite-tab is-active" data-style="bibtex" role="tab" aria-selected="true">BibTeX</button>
+          <button type="button" class="cite-tab" data-style="plain" role="tab" aria-selected="false">Plain text</button>
+          <button type="button" class="cite-tab" data-style="ieee" role="tab" aria-selected="false">IEEE</button>
+        </div>
+        <textarea class="cite-output" data-role="cite-output" readonly rows="4" aria-label="Nội dung trích dẫn"></textarea>
+        <div class="cite-actions">
+          <button type="button" class="copy-btn" data-role="copy-citation">Copy citation</button>
+          <span class="cite-feedback" data-role="cite-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section">
+      <h2>Bài viết bạn có thể quan tâm</h2>
+      <div class="related-grid">
+        <a class="related-card" href="#">
+          <span>Khám phá thêm</span>
+          <strong>5 cách tránh rơi vào vòng lặp phụ thuộc</strong>
+          <p>Giải pháp từ nhận diện sớm, thay thế dopamine lành mạnh và hỗ trợ cộng đồng.</p>
+        </a>
+        <a class="related-card" href="#">
+          <span>Đọc tiếp</span>
+          <strong>Những thói quen giúp tinh thần ổn định hơn</strong>
+          <p>Hướng dẫn thực tế để xây dựng nhịp sống cân bằng, ít căng thẳng và ít phụ thuộc vào cảm giác tức thì.</p>
+        </a>
+        <a class="related-card" href="#">
+          <span>Gợi ý</span>
+          <strong>Khám phá sản phẩm giúp hỗ trợ nếp sống lành mạnh</strong>
+          <p>Danh sách sản phẩm tiện ích, dễ dùng và phù hợp cho không gian làm việc và thư giãn.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <h2>Thông tin liên hệ</h2>
+        <p>Email: <a href="mailto:nguyenquyhai2002@gmail.com">nguyenquyhai2002@gmail.com</a></p>
+        <p>Phone: <a href="tel:+84703017645">+84 703 017 645</a></p>
+        <p>Zalo: <a href="https://zalo.me/0703017645" target="_blank" rel="noreferrer noopener">https://zalo.me/0703017645</a></p>
+        <p><a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a></p>
+        <div class="footer-socials"></div>
+      </div>
+      <div class="footer-cta"></div>
+    </div>
+  </footer>
+
+  <a class="zalo-button" href="mailto:nguyenquyhai2002@gmail.com" target="_blank" rel="noreferrer noopener" aria-label="Liên hệ qua Email">
+    <img src="../assets/blog_image/ChatGPT Image Jun 5, 2026, 10_27_52 AM.png" alt="Email" width="64" height="64" />
+  </a>
+  <div class="zalo-bubble">Anh em muốn góp ý hoặc trao đổi thêm về bài viết, liên hệ qua nguyenquyhai2002@gmail.com</div>
+
+  <script src="../assets/js/share-cite.js"></script>
+  <script src="../assets/js/ads.js"></script>
+  <script>
+    const articleMeta = {{POST_META_JSON}};
+    initShareCite(document.querySelector('.share-cite'), articleMeta);
+
+    // const storeData = {{BLOG_DATA}}; {
+    //   brand: { name: 'Hải có gì hay?', logo: '../assets/store_image/logo_hai_co_gi_hay_removed_background.png' },
+    //   social_links: { facebook: 'https://www.facebook.com/profile.php?id=61590145161911', tiktok: 'https://www.tiktok.com/@haicogihay', youtube: 'https://www.youtube.com/@haicogihay' },
+    //   cta: {
+    //     subscribe: { call: 'Nếu anh em muốn nhanh chóng cập nhật sản phẩm mới từ cửa hàng Hải có gì hay, hãy đăng ký nhận tin để không bỏ lỡ những món đồ thú vị và tiện ích trong tương lai!', action: 'Đăng ký nhận tin', link: 'https://forms.gle/c8bUfvF6evuVDU2L8' },
+    //     collaborate: { call: 'Anh em cũng có thể hợp tác với Hải để niêm yết sản phẩm nếu anh em có sản phẩm hay muốn bán.', action: 'Liên hệ hợp tác', link: 'https://zalo.me/0703017645' }
+    //   },
+    //   buy: { call: 'Anh em muốn đặt hàng? Liên hệ với Hải qua Zalo! 0703.017.645', link: 'https://zalo.me/0703017645' }
+    // };
+    const storeData = {{BLOG_DATA}};
+    function renderSocialLinks() {
+      const footerSocials = document.querySelector('.footer-socials');
+      if (!footerSocials) return;
+      const icons = { facebook: 'fab fa-facebook-f', tiktok: 'fab fa-tiktok', youtube: 'fab fa-youtube' };
+      footerSocials.innerHTML = Object.entries(storeData.social_links || {}).map(([platform, url]) => `
+        <a href="${url}" class="social-icon ${icons[platform] || ''}" target="_blank" rel="noreferrer noopener" aria-label="${platform.charAt(0).toUpperCase() + platform.slice(1)}"></a>
+      `).join('');
+    }
+
+    const relatedPostsData = {{RELATED_POSTS}};
+
+    function renderFooterCTA() {
+      const footerCTA = document.querySelector('.footer-cta');
+      if (!footerCTA) return;
+      footerCTA.innerHTML = `
+        <h2>Quan tâm Blog</h2>
+        <p>${storeData.cta.subscribe.call}</p>
+        <p style="margin-top: 16px;">${storeData.cta.collaborate.call}</p>
+        <ul class="footer-cta-list" style="margin-top: 16px; list-style: none; padding: 0;">
+          <li><a class="cta-button" href="${storeData.cta.subscribe.link}" target="_blank" rel="noreferrer noopener">${storeData.cta.subscribe.action}</a></li>
+          <li><a class="cta-button" href="${storeData.cta.collaborate.link}" target="_blank" rel="noreferrer noopener">${storeData.cta.collaborate.action}</a></li>
+        </ul>
+      `;
+    }
+
+    function renderZaloBuy() {
+      const zaloButton = document.querySelector('.zalo-button');
+      const bubble = document.querySelector('.zalo-bubble');
+      if (zaloButton && storeData.buy?.link) zaloButton.href = storeData.buy.link;
+      if (bubble && storeData.buy?.call) bubble.textContent = storeData.buy.call;
+    }
+
+    const typeOfRelatedMess = [
+      "Khám phá thêm",
+      "Đọc tiếp",
+      "Gợi ý"
+    ];
+
+    function renderRelatedPosts() {
+      const relatedSection = document.querySelector('.related-section .related-grid');
+      if (!relatedSection || !relatedPostsData.length) return;
+      relatedSection.innerHTML = relatedPostsData.map(post => `
+        <a class="related-card" href="${post.slug}.html">
+          <span>${typeOfRelatedMess[Math.floor(Math.random() * typeOfRelatedMess.length)]}</span>
+          <strong>${post.title}</strong>
+          <p>${post.excerpt}</p>
+        </a>
+      `).join('');
+    }
+
+    const burgerBtn = document.getElementById('burger-btn');
+    const navLinks = document.getElementById('nav-links');
+    burgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    renderSocialLinks();
+    renderFooterCTA();
+    renderZaloBuy();
+    renderRelatedPosts();
+
+    placeArticleAds(document.querySelector('.blog-post'));
+    initAds();
+
+    // ---------- Light / dark toggle ----------
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var icon = btn.querySelector('i');
+
+      function systemPrefersDark() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      }
+      function currentTheme() {
+        return root.getAttribute('data-theme') || (systemPrefersDark() ? 'dark' : 'light');
+      }
+
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') apply(saved);
+        else icon.className = systemPrefersDark() ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      } catch (e) {}
+
+      btn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
